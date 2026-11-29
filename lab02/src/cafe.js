@@ -81,12 +81,12 @@ export function averageOrder(orders, menu) {
   if (orders.length === 0) return 0;
 
   const totalSales = orders
-  .map((order) => orderTotal(order, menu))
-  .reduce((sum, price) => sum + price, 0);
+    .map((order) => orderTotal(order, menu))
+    .reduce((sum, price) => sum + price, 0);
 
   const avg = totalSales / orders.length;
-  return Math.round(avg * 100) /100;
-  
+  return Math.round(avg * 100) / 100;
+
 }
 
 // ───────────── Stretch (optional) ─────────────
@@ -100,4 +100,11 @@ export function bestSeller(orders, menu) {
 // { drink: ["Thai Iced Tea", ...], food: [...], dessert: [...] }
 export function namesByCategory(menu) {
   // TODO
+}
+
+// My own function
+export function itemsWithTag(menu, tag) {
+  return menu
+    .filter((item) => item.tags.includes(tag))
+    .map((item) => item.name);
 }
