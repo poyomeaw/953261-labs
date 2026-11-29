@@ -78,6 +78,14 @@ export function orderTotal(order, menu) {
 // Return 0 when there are no orders.
 export function averageOrder(orders, menu) {
   // TODO
+  if (orders.length === 0) return 0;
+
+  const totalSales = orders
+  .map((order) => orderTotal(order, menu))
+  .reduce((sum, price) => sum + price, 0);
+
+  const avg = totalSales / orders.length;
+  return Math.round(avg * 100) /100;
   
 }
 
