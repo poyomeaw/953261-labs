@@ -18,7 +18,8 @@ npm start        # Part D — the daily report
 
 ## My own function (Part D)
 
-_Name of your function, what it returns, and which array methods it uses._
+itemsWithTag(menu, tag)
+Takes the menu and a tag and returns a list of item names with that tag. It uses "filter" to find the matching items, and "map" to get just their names.
 
 ## What I learned today
 
@@ -26,4 +27,4 @@ I learn about common mistake and how to fix it in correct way.And I learn that i
 
 ## AI-use statement
 
-No AI tools used. Just ask my friends.
+I used Gemini to help explain error messages, fix my Git setup on my personal laptop, and guide me through Task 8 and Part D.
