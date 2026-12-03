@@ -31,22 +31,25 @@ async function getPrice(id) {
 // ---------- Bug 3: .then without return (Q6 again) ----------
 function drinkName(drink) {
   return brew(drink).then((order) => {
-    order.drink.toUpperCase();
+    return order.drink.toUpperCase();
   });
 }
 
 // ---------- Bug 4: no plan for errors ----------
 async function safeBrew(drink) {
-  const order = await brew(drink);
-  return `${order.drink} is ready`;
+  try {
+    const order = await brew(drink);
+    return `${order.drink} is ready`;
+  } catch (err) {
+    return "Sorry, Durian Latte is not available";
+  }
 }
 
 // ---------- Bug 5: one at a time ----------
 async function brewAll(drinks) {
-  const orders = [];
-  for (const drink of drinks) {
-    orders.push(await brew(drink));
-  }
+  const orders = await Promise.all(
+    drinks.map((drink) => brew(drink))
+  );
   return orders;
 }
 
