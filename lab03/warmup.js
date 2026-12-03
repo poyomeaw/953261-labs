@@ -18,12 +18,13 @@ async function brew(drink) {
 
 // ---------- Bug 1: JSON is text ----------
 function countItems(text) {
-  return text.length;
+  const menu = JSON.parse(text);
+  return menu.length;
 }
 
 // ---------- Bug 2: a Promise is not the value ----------
 async function getPrice(id) {
-  const item = findItemSlow(id);
+  const item = await findItemSlow(id);
   return item.price;
 }
 
