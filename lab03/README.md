@@ -26,8 +26,8 @@ _Add a screenshot of your page with the weather line: save it as `screenshot.png
 
 ## What I learned today
 
-_Write 2–3 sentences in your own words: why does `fetch` need `await` twice? What does your page show while it waits, and when it fails?_
+fetch uses two awaits because the first one waits for the response and the second one reads the JSON body. While waiting it shows "Loading menu..." and when it fails it shows an error message.
 
 ## AI-use statement
 
-_Did you use an AI tool in this lab? If yes, which one and for what. If no, write "No AI tools used."_
+I used gemini to check errors, fix code step by step, and check git
