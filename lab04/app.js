@@ -4,6 +4,7 @@
 import express from "express";
 import { readFile } from "node:fs/promises";
 import { logger } from "./logger.js";
+import { error } from "node:console";
 
 const menu = JSON.parse(await readFile(new URL("./data/menu.json", import.meta.url), "utf8")); // array of 9 items
 const shop = JSON.parse(await readFile(new URL("./data/shop.json", import.meta.url), "utf8")); // one object
@@ -60,21 +61,36 @@ app.get("/api/menu/:id", (req, res) => {
 //   Start with:  const { itemId, qty } = req.body ?? {};
 // TODO Task 5b
 app.post("/api/orders", (req, res) => {
-  const { name, qty } = req.body;
-  if (!name || !Number.isInteger(qty) || qty < 1) {
-    return res.status(400).json({ error: "Send a name, and a qty of 1 or more" });
+  const { itemId, qty } = req.body ?? {};
+  const item = menu.find((i) => i.id === itemId);
+  if (!item) {
+    return res.status(400).json({ error: `Unknown itemId: ${itemId}` });
   }
-  const order = { id: orders.length + 1, itemId , name , qty , total};
+  if (!Number.isInteger(qty) || qty < 1) {
+    return res.status(400).json({ error: "Send a whole-number qty of 1 or more" });
+  }
+  const order = {
+    id: nextId++,
+    itemId: item.id,
+    name: item.name,
+    qty,
+    total: item.price * qty,
+  };
   orders.push(order);
   res.status(201).json(order);
 });
 
 // Task 6 — GET /api/orders → all orders (an empty array at the start)
 // TODO Task 6
-
+app.get("/api/orders", (req, res) => {
+  res.json(orders);
+});
 // Task 8 (Part D, solo) — DELETE /api/orders/1 → 204, no body · unknown id → 404 { error: "..." }
 // TODO Task 8
 
 // Task 7 — any other /api address → 404 { error: "No route GET /api/pizza" }.  Keep it LAST.
 //   Hint: app.use("/api", (req, res) => { … })   req.method   req.originalUrl
 // TODO Task 7
+app.use("/api", (req, res) => {
+  res.status(404).json({ error: `No route ${req.method} ${req.originalUrl}` });
+});
