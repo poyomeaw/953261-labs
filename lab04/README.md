@@ -2,9 +2,9 @@
 
 | | |
 |---|---|
-| **Name** | _your full name_ |
-| **Nickname** | _your nickname_ |
-| **Student ID** | _6xxxxxxxx_ |
+| **Name** | _Noppadon Hemathad_ |
+| **Nickname** | _Phuvii_ |
+| **Student ID** | _692115023_ |
 | **Section** | 701 |
 
 ## How to run
@@ -21,8 +21,14 @@ npm start        # http://localhost:3000   (stop with Ctrl + C)
 
 | Request | Answer |
 |---|---|
+| `GET /api/hello` | 200, greeting JSON |
 | `GET /api/shop` | 200, the shop |
-| _add one row for each of your routes_ | |
+| `GET /api/menu` | 200, all menu items (or filtered by `?category=`) |
+| `GET /api/menu/:id` | 200, one item, or 404 if not found |
+| `POST /api/orders` | 201, new order, or 400 if bad input |
+| `GET /api/orders` | 200, all orders |
+| `DELETE /api/orders/:id` | 204, no body, or 404 if not found |
+| `ALL /api/*` | 404, unknown `/api` route error |
 
 ## Screenshot
 
@@ -32,8 +38,8 @@ _Order two items on your page and take a screenshot: save it as `screenshot.png`
 
 ## What I learned today
 
-_Write 2–3 sentences in your own words: what is the difference between 400 and 404? Why are your orders gone after a restart?_
+I learned that 404 means the URL or item isn't there, while 400 means I sent bad data in the request. My orders also reset after every restart since they're only kept in an array in memory instead of a database.
 
 ## AI-use statement
 
-_Did you use an AI tool in this lab? If yes, which one and for what. If no, write "No AI tools used."_
+Used Gemini to help fix Git/npm setup errors and review `app.js` routes.
