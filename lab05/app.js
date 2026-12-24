@@ -4,6 +4,7 @@ import express from "express";
 import { readFile } from "node:fs/promises";
 import { logger } from "./logger.js";
 import { count } from "node:console";
+import { title } from "node:process";
 
 const menu = JSON.parse(await readFile(new URL("./data/menu.json", import.meta.url), "utf8")); // array of 9 items
 const shop = JSON.parse(await readFile(new URL("./data/shop.json", import.meta.url), "utf8")); // one object
@@ -24,6 +25,17 @@ app.get("/", (req, res) => {
 // Task 3 — GET /menu → render views/menu.ejs with { title: "Menu", items }
 //          GET /menu?category=drink → only that category (the same filter as in Lab 4)
 // TODO
+app.get("/menu", (req, res) => {
+  const category = req.query.category;
+  let items = menu;
+  if (category) {
+    items = menu.filter((item) => item.category === category);
+  }
+  res.render("menu", {
+    title: "Menu",
+    items,
+  });
+});
 
 // Task 4 — GET /menu/F01 → render views/item.ejs with { title: item.name, item }
 //          unknown id    → status 404, render views/404.ejs with { title: "Not found" }
