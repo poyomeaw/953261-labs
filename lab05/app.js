@@ -58,3 +58,6 @@ app.get("/menu/:id", (req, res) => {
 
 // Task 5 — any other address → status 404, render views/404.ejs.  Keep it LAST.
 // TODO
+app.use((req, res) => {
+  return res.status(404).render("404", { title: "Not found", shop });
+});
