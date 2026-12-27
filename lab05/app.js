@@ -32,9 +32,10 @@ app.get("/menu", (req, res) => {
     items = menu.filter((item) => item.category === category);
   }
   res.render("menu", {
-    title: "Menu",
-    items,
-  });
+     title: "Menu",
+      items,
+      shop 
+    });
 });
 
 // Task 4 — GET /menu/F01 → render views/item.ejs with { title: item.name, item }
