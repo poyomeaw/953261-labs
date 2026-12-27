@@ -18,8 +18,9 @@ app.use(express.static("public")); // only style.css is in public this week
 app.set("view engine", "ejs");
 // Task 1b — GET / → render views/home.ejs with { title: "Home", shop }
 app.get("/", (req, res) => {
-  res.render("home", { title: "Home", shop
-}); // TODO: change this line to res.render(…)
+  res.render("home", {
+    title: "Home", shop
+  }); // TODO: change this line to res.render(…)
 });
 
 // Task 3 — GET /menu → render views/menu.ejs with { title: "Menu", items }
@@ -32,16 +33,26 @@ app.get("/menu", (req, res) => {
     items = menu.filter((item) => item.category === category);
   }
   res.render("menu", {
-     title: "Menu",
-      items,
-      shop 
-    });
+    title: "Menu",
+    items,
+    shop
+  });
 });
 
 // Task 4 — GET /menu/F01 → render views/item.ejs with { title: item.name, item }
 //          unknown id    → status 404, render views/404.ejs with { title: "Not found" }
 // TODO
-
+app.get("/menu/:id", (req, res) => {
+  const item = menu.find((i) => i.id === req.params.id);
+  if (!item) {
+    return res.status(404).render("404", { title: "Not found", shop });
+  }
+  res.render("item", {
+    title: item.name,
+    item,
+    shop
+  });
+});
 // Task 6 (solo) — GET /about → render views/about.ejs with { title: "About", shop }
 // TODO
 
