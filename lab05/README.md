@@ -21,7 +21,11 @@ npm start        # http://localhost:3000   (stop with Ctrl + C)
 | Address | Template | Data it gets |
 |---|---|---|
 | `/` | `home.ejs` | `title`, `shop` |
-| _add one row for each of your routes_ | | |
+| `/menu` | `menu.ejs` | `title`, `items`, `shop` |
+| `/menu/:id` | `item.ejs` | `title`, `item`, `shop` |
+| `/about` | `about.ejs` | `title`, `shop` |
+| other routes | `404.ejs` | `title`, `shop` |
+```[cite: 23, 25, 37, 45]
 
 ## Screenshot
 
@@ -31,8 +35,8 @@ _Take a screenshot of your /menu page: save it as `screenshot.png` in lab05 and 
 
 ## What I learned today
 
-_Write 2–3 sentences in your own words: what is the difference between `<% %>`, `<%= %>` and `<%- %>`? Why do we use partials?_
+In EJS, <% %> runs code like loops or if without showing text, <%= %> prints text safely, and <%- %> inserts raw HTML like partials. Using partials lets us write the head, header, and footer once and update them in one place.
 
 ## AI-use statement
 
-_Did you use an AI tool in this lab? If yes, which one and for what. If no, write "No AI tools used."_
+I used Gemini to review EJS template edits, and debug error messages.
